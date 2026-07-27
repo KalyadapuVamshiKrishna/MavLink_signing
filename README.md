@@ -20,8 +20,8 @@ This project demonstrates how to securely authenticate MAVLink 2 commands using 
 
 | File                     | Description                                                                                                                                                                          |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `manager_tester.py`      | Primary interactive tool used by operators to authenticate against a drone using a passphrase. Connects to a MAVLink endpoint and verifies authentication by requesting a parameter. |
-| `manager_tester.spec`    | PyInstaller specification used to build `manager_tester.py` into a standalone Windows executable.                                                                                    |
+| `tester.py`              | Primary interactive tool used by operators to authenticate against a drone using a passphrase. Connects to a MAVLink endpoint and verifies authentication by requesting a parameter. |
+| `tester.spec`            | PyInstaller specification used to build `tester.py` into a standalone Windows executable.                                                                                    |
 | `mavlink_signing_mvp.py` | Demonstration script containing **Provision** and **Connect** modes. Shows deterministic signing-key generation and secure key provisioning over a trusted wired connection.         |
 | `mvp_connect_gate.py`    | Lightweight authentication checker that determines whether a connection possesses the correct signing key by issuing a parameter request.                                            |
 | `.gitignore`             | Standard Python and build artifact exclusions.                                                                                                                                       |
@@ -117,7 +117,7 @@ your-secret-key
 Open a new terminal inside this repository:
 
 ```bash
-python manager_tester.py
+python tester.py
 ```
 
 When prompted, enter:
@@ -174,7 +174,7 @@ pip install pyinstaller
 ## Build
 
 ```bash
-pyinstaller manager_tester.spec
+pyinstaller tester.spec
 ```
 
 The executable will be generated inside:
@@ -241,7 +241,7 @@ Provision Passphrase
 
 ↓
 
-Run manager_tester.py
+Run tester.py
 
 ↓
 
